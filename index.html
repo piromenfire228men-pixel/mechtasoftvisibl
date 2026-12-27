@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mechta Foto Editor</title>
+<style>
+  :root{
+    --bg: #14100c;
+    --bg-soft: #1d1610;
+    --card: #241a12;
+    --orange: #ff8c1a;
+    --orange-dim: #c96a12;
+    --orange-glow: rgba(255,140,26,.35);
+    --text: #f3e6d8;
+    --text-dim: #b8a390;
+    --border: #3a2a1c;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: radial-gradient(1200px 600px at 50% -10%, #2a1c10 0%, var(--bg) 60%) fixed;
+    color: var(--text);
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.65;
+    min-height: 100vh;
+    padding: 0 16px 64px;
+  }
+
+  .wrap{ max-width: 960px; margin: 0 auto; }
+
+  /* ---------- Header ---------- */
+  header{
+    text-align: center;
+    padding: 72px 16px 48px;
+  }
+
+  .logo-badge{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px; height: 72px;
+    background: linear-gradient(145deg, var(--orange), var(--orange-dim));
+    color: #1a1008;
+    font-size: 34px;
+    font-weight: 800;
+    border-radius: 0; /* квадрат */
+    box-shadow: 0 0 0 1px var(--border), 0 10px 30px -8px var(--orange-glow);
+    margin-bottom: 24px;
+  }
+
+  h1{
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -.5px;
+    color: #fff;
+    line-height: 1.15;
+  }
+
+  h1 span{ color: var(--orange); }
+
+  .subtitle{
+    margin-top: 14px;
+    color: var(--text-dim);
+    font-size: 1.05rem;
+    max-width: 620px;
+    margin-inline: auto;
+  }
+
+  .platforms{
+    margin-top: 22px;
+    display: inline-flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .tag{
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: .8rem;
+    padding: 6px 12px;
+    border-radius: 0; /* квадрат */
+    letter-spacing: .4px;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Square buttons ---------- */
+  .btn-row{
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 34px;
+  }
+
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 26px;
+    background: var(--orange);
+    color: #1a1008;
+    font-weight: 700;
+    font-size: .95rem;
+    text-decoration: none;
+    border-radius: 0; /* квадратные */
+    border: 1px solid var(--orange);
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    box-shadow: 0 8px 24px -10px var(--orange-glow);
+  }
+
+  .btn:hover{
+    background: #ffa33d;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -8px var(--orange-glow);
+  }
+
+  .btn:active{ transform: translateY(0); }
+
+  .btn-ghost{
+    background: transparent;
+    color: var(--orange);
+    border: 1px solid var(--orange-dim);
+    box-shadow: none;
+  }
+
+  .btn-ghost:hover{
+    background: rgba(255,140,26,.1);
+    border-color: var(--orange);
+  }
+
+  /* ---------- Sections ---------- */
+  section{ margin-top: 56px; }
+
+  h2{
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  h2::before{
+    content: "";
+    width: 6px; height: 26px;
+    background: var(--orange);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .section-desc{
+    color: var(--text-dim);
+    margin-bottom: 22px;
+    font-size: .95rem;
+  }
+
+  /* ---------- Cards ---------- */
+  .grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .card{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0; /* квадрат */
+    padding: 24px 22px;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+
+  .card:hover{
+    border-color: var(--orange-dim);
+    transform: translateY(-3px);
+  }
+
+  .card-icon{
+    font-size: 1.8rem;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .card h3{
+    font-size: 1.05rem;
+    color: var(--orange);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  .card p{
+    color: var(--text-dim);
+    font-size: .92rem;
+  }
+
+  /* ---------- Downloads ---------- */
+  .download-list{
+    display: grid;
+    gap: 12px;
+  }
+
+  .download-item{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 0; /* квадрат */
+    padding: 18px 22px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color .2s ease, background .2s ease;
+  }
+
+  .download-item:hover{
+    border-color: var(--orange);
+    background: #241a12;
+  }
+
+  .download-item .name{
+    font-weight: 600;
+    font-size: .95rem;
+  }
+
+  .download-item .meta{
+    color: var(--text-dim);
+    font-size: .8rem;
+    margin-top: 2px;
+  }
+
+  .download-arrow{
+    color: var(--orange);
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  /* ---------- Socials ---------- */
+  .social-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+  }
+
+  .social{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0; /* квадрат */
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .9rem;
+    transition: border-color .2s ease, color .2s ease, background .2s ease;
+  }
+
+  .social:hover{
+    border-color: var(--orange);
+    color: var(--orange);
+    background: #2a1d12;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    margin-top: 72px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-dim);
+    font-size: .85rem;
+  }
+
+  footer strong{ color: var(--orange); }
+
+  /* ---------- Selection ---------- */
+  ::selection{
+    background: var(--orange);
+    color: #1a1008;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="logo-badge">M</div>
+    <h1>Mechta <span>Foto Editor</span></h1>
+    <p class="subtitle">
+      Любительский фоторедактор на Python для слабых компьютеров.
+      Резервное копирование, регенерация файлов и консоль восстановления — всё в одном.
+    </p>
+
+    <div class="platforms">
+      <span class="tag">Windows 64-bit</span>
+      <span class="tag">Linux 64-bit</span>
+      <span class="tag">Python</span>
+    </div>
+
+    <div class="btn-row">
+      <a class="btn" href="https://github.com/piromenfire228men-pixel/Mechta-Foto-Editor/releases" target="_blank" rel="noopener">
+        ⬇ Скачать
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/piromenfire228men-pixel/Mechta-Foto-Editor" target="_blank" rel="noopener">
+        🗂 Репозиторий
+      </a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Возможности</h2>
+    <p class="section-desc">Три ключевые системы, которые делают работу с программой надёжной.</p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="card-icon">🗂️</span>
+        <h3>Резервное копирование</h3>
+        <p>Сохраняет все добавленные файлы в папку MF_Rezerv. При удалении с устройства фотографии остаются в безопасности.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">♻️</span>
+        <h3>Регенерация файлов</h3>
+        <p>Автоматически восстанавливает .json-файлы, кеш и содержимое MF_Rezerv по нажатию Ctrl+Shift+O.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🛠️</span>
+        <h3>Консоль восстановления</h3>
+        <p>Ручное восстановление файлов программы в удобном порядке. Работает только в пределах файлов программы.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Загрузки</h2>
+    <p class="section-desc">Выберите подходящую сборку для вашей системы.</p>
+
+    <div class="download-list">
+      <a class="download-item" href="https://github.com/piromenfire228men-pixel/Mechta-Foto-Editor/releases/tag/MechtaFotoEditor" target="_blank" rel="noopener">
+        <div>
+          <div class="name">Mechta_Foto_Editor_Open.1.0.1.Test</div>
+          <div class="meta">Базовая сборка · GitHub Releases</div>
+        </div>
+        <span class="download-arrow">→</span>
+      </a>
+
+      <a class="download-item" href="https://github.com/piromenfire228men-pixel/Mechta-Foto-Editor/releases" target="_blank" rel="noopener">
+        <div>
+          <div class="name">Mechta_Foto_Editor_Open.1.0.1.Test — WindowsFix &amp; Linux</div>
+          <div class="meta">Исправленная сборка для Windows и Linux · GitHub Releases</div>
+        </div>
+        <span class="download-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Наши соцсети</h2>
+    <p class="section-desc">Следите за обновлениями и общением сообщества.</p>
+
+    <div class="social-grid">
+      <a class="social" href="https://dzen.ru/a/abmjdJ6FaBhi3K8L" target="_blank" rel="noopener">Дзен</a>
+      <a class="social" href="https://vk.com/mechtasoft" target="_blank" rel="noopener">ВК</a>
+      <a class="social" href="https://github.com/piromenfire228men-pixel/Mechta-Foto-Editor" target="_blank" rel="noopener">GitHub</a>
+      <a class="social" href="https://gitflic.ru/project/mechta-soft-community2510/mechta-foto-editor-repositor" target="_blank" rel="noopener">GitFlic</a>
+      <a class="social" href="https://codeberg.org/Egor_Melnick/Mechta-Foto-Editor" target="_blank" rel="noopener">CodeBerg</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <strong>Егор Мельник</strong>. Все права защищены.</p>
+    <p>Использование программы регулируется EULA.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
