@@ -3,34 +3,63 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mechta Foto Editor — любительский фоторедактор на Python для слабых компьютеров. Резервное копирование, регенерация файлов и консоль восстановления.">
 <title>Mechta Foto Editor</title>
 <style>
   :root{
     --bg: #14100c;
     --bg-soft: #1d1610;
     --card: #241a12;
+    --card-hover: #2a1d12;
     --orange: #ff8c1a;
+    --orange-light: #ffa33d;
     --orange-dim: #c96a12;
     --orange-glow: rgba(255,140,26,.35);
     --text: #f3e6d8;
     --text-dim: #b8a390;
     --border: #3a2a1c;
+    --radius: 2px;
+    --maxw: 960px;
   }
 
-  *{ box-sizing: border-box; margin:0; padding:0; }
+  *{ box-sizing: border-box; margin: 0; padding: 0; }
 
-  html{ scroll-behavior: smooth; }
+  html{
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *, *::before, *::after{
+      animation-duration: .01ms !important;
+      transition-duration: .01ms !important;
+    }
+  }
 
   body{
-    background: radial-gradient(1200px 600px at 50% -10%, #2a1c10 0%, var(--bg) 60%) fixed;
+    background: var(--bg);
     color: var(--text);
     font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     line-height: 1.65;
     min-height: 100vh;
     padding: 0 16px 64px;
+    overflow-x: hidden;
   }
 
-  .wrap{ max-width: 960px; margin: 0 auto; }
+  /* Фоновое свечение — без background-attachment: fixed (глючит на iOS) */
+  body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(1200px 600px at 50% -10%, #2a1c10 0%, transparent 60%);
+  }
+
+  .wrap{ max-width: var(--maxw); margin: 0 auto; }
+
+  a{ color: inherit; }
 
   /* ---------- Header ---------- */
   header{
@@ -47,9 +76,10 @@
     color: #1a1008;
     font-size: 34px;
     font-weight: 800;
-    border-radius: 0; /* квадрат */
+    border-radius: var(--radius);
     box-shadow: 0 0 0 1px var(--border), 0 10px 30px -8px var(--orange-glow);
     margin-bottom: 24px;
+    user-select: none;
   }
 
   h1{
@@ -84,12 +114,13 @@
     color: var(--text-dim);
     font-size: .8rem;
     padding: 6px 12px;
-    border-radius: 0; /* квадрат */
+    border-radius: var(--radius);
     letter-spacing: .4px;
     text-transform: uppercase;
+    white-space: nowrap;
   }
 
-  /* ---------- Square buttons ---------- */
+  /* ---------- Buttons ---------- */
   .btn-row{
     display: flex;
     gap: 14px;
@@ -101,6 +132,7 @@
   .btn{
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
     padding: 14px 26px;
     background: var(--orange);
@@ -108,19 +140,27 @@
     font-weight: 700;
     font-size: .95rem;
     text-decoration: none;
-    border-radius: 0; /* квадратные */
+    border-radius: var(--radius);
     border: 1px solid var(--orange);
     transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
     box-shadow: 0 8px 24px -10px var(--orange-glow);
+    white-space: nowrap;
   }
 
   .btn:hover{
-    background: #ffa33d;
+    background: var(--orange-light);
     transform: translateY(-2px);
     box-shadow: 0 12px 28px -8px var(--orange-glow);
   }
 
   .btn:active{ transform: translateY(0); }
+
+  .btn:focus-visible,
+  .social:focus-visible,
+  .download-item:focus-visible{
+    outline: 2px solid var(--orange);
+    outline-offset: 3px;
+  }
 
   .btn-ghost{
     background: transparent;
@@ -149,7 +189,9 @@
 
   h2::before{
     content: "";
-    width: 6px; height: 26px;
+    width: 6px;
+    min-height: 26px;
+    align-self: stretch;
     background: var(--orange);
     display: inline-block;
     flex-shrink: 0;
@@ -171,7 +213,7 @@
   .card{
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 0; /* квадрат */
+    border-radius: var(--radius);
     padding: 24px 22px;
     transition: border-color .2s ease, transform .2s ease;
   }
@@ -185,6 +227,7 @@
     font-size: 1.8rem;
     display: block;
     margin-bottom: 12px;
+    line-height: 1;
   }
 
   .card h3{
@@ -197,6 +240,14 @@
   .card p{
     color: var(--text-dim);
     font-size: .92rem;
+  }
+
+  .card p + p{ margin-top: 10px; }
+
+  /* Одиночная карточка не растягивается на всю ширину */
+  .grid--single{
+    grid-template-columns: minmax(240px, 560px);
+    justify-content: center;
   }
 
   /* ---------- Downloads ---------- */
@@ -213,7 +264,7 @@
     flex-wrap: wrap;
     background: var(--bg-soft);
     border: 1px solid var(--border);
-    border-radius: 0; /* квадрат */
+    border-radius: var(--radius);
     padding: 18px 22px;
     text-decoration: none;
     color: var(--text);
@@ -222,7 +273,7 @@
 
   .download-item:hover{
     border-color: var(--orange);
-    background: #241a12;
+    background: var(--card);
   }
 
   .download-item .name{
@@ -240,7 +291,10 @@
     color: var(--orange);
     font-size: 1.3rem;
     font-weight: 700;
+    transition: transform .2s ease;
   }
+
+  .download-item:hover .download-arrow{ transform: translateX(4px); }
 
   /* ---------- Socials ---------- */
   .social-grid{
@@ -257,18 +311,19 @@
     padding: 16px 12px;
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 0; /* квадрат */
+    border-radius: var(--radius);
     color: var(--text);
     text-decoration: none;
     font-weight: 600;
     font-size: .9rem;
+    text-align: center;
     transition: border-color .2s ease, color .2s ease, background .2s ease;
   }
 
   .social:hover{
     border-color: var(--orange);
     color: var(--orange);
-    background: #2a1d12;
+    background: var(--card-hover);
   }
 
   /* ---------- Footer ---------- */
@@ -282,11 +337,23 @@
   }
 
   footer strong{ color: var(--orange); }
+  footer a{ color: var(--orange); text-decoration: none; }
+  footer a:hover{ text-decoration: underline; }
+  footer p + p{ margin-top: 4px; }
 
   /* ---------- Selection ---------- */
   ::selection{
     background: var(--orange);
     color: #1a1008;
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 480px){
+    header{ padding: 48px 8px 32px; }
+    .btn{ width: 100%; }
+    h2{ font-size: 1.25rem; }
+    .card{ padding: 20px 18px; }
+    .download-item{ padding: 16px 18px; }
   }
 </style>
 </head>
@@ -295,7 +362,7 @@
 <div class="wrap">
 
   <header>
-    <div class="logo-badge">M</div>
+    <div class="logo-badge" aria-hidden="true">M</div>
     <h1>Mechta <span>Foto Editor</span></h1>
     <p class="subtitle">
       Любительский фоторедактор на Python для слабых компьютеров.
@@ -320,14 +387,14 @@
       </a>
     </div>
   </header>
-  
+
   <section>
     <h2>Описание: Что такое Mechta Foto Editor.</h2>
-    <div class="grid">
+    <div class="grid grid--single">
       <div class="card">
-        <span class="card-icon">💡</span>
-        <p>Mechta Foto Editor — фоторедактор любительского уровня, написанный на языке программирования Python, предназначенный для работы на слабых компьютерах. 
-          Включает систему резервного копирования файлов, систему регенерации файлов и консоль восстановления. 
+        <span class="card-icon" aria-hidden="true">💡</span>
+        <p>Mechta Foto Editor — фоторедактор любительского уровня, написанный на языке программирования Python, предназначенный для работы на слабых компьютерах.
+          Включает систему резервного копирования файлов, систему регенерации файлов и консоль восстановления.
           Работает нативно на операционных системах Windows и Linux (поддерживается только 64-битная архитектура).</p>
       </div>
     </div>
@@ -337,38 +404,39 @@
     <h2>Функции программы</h2>
     <p class="section-desc">Основные функции программы и дополнения.</p>
 
-    <div class="grid">
+    <div class="grid grid--single">
       <div class="card">
-        <span class="card-icon">📄</span>
-        <p>Система слоев, Фильтры, Базовые инструменты 
-          (Кодрирования, Поворот, Перья, Ластики, Корандаши, Изменения цветовой политры, Конвертирование фотов любые форматы).
-        Так же программа имеет отдельные инструменты, которые можно скачать как плагины и устоновить их в программу.
-        Подобного типа инструменты содеражатся в основном репазитории сообщества Mechta Soft под названием: MGIT.</p>
+        <span class="card-icon" aria-hidden="true">📄</span>
+        <p>Система слоев, Фильтры, Базовые инструменты
+          (Кадрирования, Поворот, Перья, Ластики, Карандаши, Изменения цветовой палитры, Конвертирование фото в любые форматы).
+        Так же программа имеет отдельные инструменты, которые можно скачать как плагины и установить их в программу.
+        Подобного типа инструменты содержатся в основном репозитории сообщества Mechta Soft под названием: MGIT.</p>
+      </div>
     </div>
   </section>
 
   <section>
-    <h2>Репазиторий MGIT:</h2>
+    <h2>Репозиторий MGIT:</h2>
     <p class="section-desc">Скачивать и следить за плагинами можно здесь: MGIT.</p>
 
     <div class="social-grid">
       <a class="social" href="https://gitflic.ru/project/mechta-soft-community2510/mgit-repository-system" target="_blank" rel="noopener">Репозиторий MGIT.</a>
-      <a class="social" href="https://gitflic.ru/project/mechta-soft-community2510/mgit-repository-system/release?sort=TIME&direction=DESC" rel="noopener">Релизы в репозиторие MGIT.</a>
+      <a class="social" href="https://gitflic.ru/project/mechta-soft-community2510/mgit-repository-system/release?sort=TIME&direction=DESC" target="_blank" rel="noopener">Релизы в репозитории MGIT.</a>
     </div>
   </section>
-  
+
   <section>
     <h2>Возможности</h2>
     <p class="section-desc">Ключевые системы, которые делают работу с программой надёжной.</p>
 
     <div class="grid">
       <div class="card">
-        <span class="card-icon">🗂️</span>
+        <span class="card-icon" aria-hidden="true">🗂️</span>
         <h3>Резервное копирование</h3>
         <p>Сохраняет все добавленные файлы в папку MF_Rezerv. При удалении с устройства фотографии остаются в безопасности.</p>
       </div>
       <div class="card">
-        <span class="card-icon">🛠️</span>
+        <span class="card-icon" aria-hidden="true">🛠️</span>
         <h3>Консоль восстановления</h3>
         <p>Ручное восстановление файлов программы в удобном порядке. Работает только в пределах файлов программы.</p>
       </div>
@@ -382,10 +450,10 @@
     <div class="download-list">
       <a class="download-item" href="https://github.com/piromenfire228men-pixel/Mechta-Foto-Editor/releases/download/MechtaFotoEditorLinFix/MechtaFotoEditor1.0.1.TestForLinux.zip" target="_blank" rel="noopener">
         <div>
-          <div class="name">Mechta_Foto_Editor_Open.1.0.1.Test - Linux</div>
+          <div class="name">Mechta_Foto_Editor_Open.1.0.1.Test — Linux</div>
           <div class="meta">Базовая сборка под Linux · GitHub Releases</div>
         </div>
-        <span class="download-arrow">→</span>
+        <span class="download-arrow" aria-hidden="true">→</span>
       </a>
 
       <a class="download-item" href="https://github.com/piromenfire228men-pixel/Mechta-Foto-Editor/releases/download/MechtaFotoEditorLinFix/MechtaFotoEditor1.0.1.TestforWindowsFIX1.zip" target="_blank" rel="noopener">
@@ -393,7 +461,7 @@
           <div class="name">Mechta_Foto_Editor_Open.1.0.1.Test — Windows</div>
           <div class="meta">Исправленная сборка для Windows · GitHub Releases</div>
         </div>
-        <span class="download-arrow">→</span>
+        <span class="download-arrow" aria-hidden="true">→</span>
       </a>
     </div>
   </section>
@@ -413,7 +481,7 @@
 
   <footer>
     <p>© 2026 <strong>Егор Мельник</strong>. Все права защищены.</p>
-    <p>Использование программы регулируется EULA.</p>
+    <p>Использование программы регулируется <a href="eula.html">EULA</a>.</p>
   </footer>
 
 </div>
