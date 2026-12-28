@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Лицензионное соглашение с конечным пользователем (EULA) программы Mechta Photo Editor.">
+<title>EULA — Mechta Foto Editor</title>
+<style>
+  :root{
+    --bg:#14100c; --bg-soft:#1d1610; --card:#241a12; --card-hover:#2a1d12;
+    --orange:#ff8c1a; --orange-light:#ffa33d; --orange-dim:#c96a12;
+    --orange-glow:rgba(255,140,26,.35);
+    --text:#f3e6d8; --text-dim:#b8a390; --border:#3a2a1c;
+    --radius:2px; --maxw:820px;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  @media (prefers-reduced-motion:reduce){
+    html{ scroll-behavior:auto; }
+    *,*::before,*::after{ animation-duration:.01ms!important; transition-duration:.01ms!important; }
+  }
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.7; min-height:100vh; padding:0 16px 64px; overflow-x:hidden;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:radial-gradient(1200px 600px at 50% -10%, #2a1c10 0%, transparent 60%);
+  }
+  .wrap{ max-width:var(--maxw); margin:0 auto; }
+  a{ color:var(--orange); }
+  a:focus-visible{ outline:2px solid var(--orange); outline-offset:3px; }
+
+  header{ padding:56px 8px 28px; text-align:center; }
+  .logo-badge{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:64px; height:64px; background:linear-gradient(145deg,var(--orange),var(--orange-dim));
+    color:#1a1008; font-size:30px; font-weight:800; border-radius:var(--radius);
+    box-shadow:0 0 0 1px var(--border),0 10px 30px -8px var(--orange-glow);
+    margin-bottom:20px; user-select:none;
+  }
+  h1{ font-size:clamp(1.6rem,4.5vw,2.4rem); font-weight:800; color:#fff; line-height:1.2; }
+  h1 span{ color:var(--orange); }
+  .subtitle{ margin-top:10px; color:var(--text-dim); font-size:.95rem; }
+
+  .back{
+    display:inline-flex; align-items:center; gap:8px; margin-top:22px;
+    padding:10px 18px; border:1px solid var(--orange-dim); border-radius:var(--radius);
+    color:var(--orange); text-decoration:none; font-weight:600; font-size:.9rem;
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .back:hover{ background:rgba(255,140,26,.1); border-color:var(--orange); }
+
+  /* ---------- TOC ---------- */
+  .toc{
+    background:var(--bg-soft); border:1px solid var(--border);
+    border-radius:var(--radius); padding:20px 24px; margin-top:16px;
+  }
+  .toc-title{
+    font-size:.8rem; text-transform:uppercase; letter-spacing:.6px;
+    color:var(--text-dim); margin-bottom:12px;
+  }
+  .toc ol{ list-style:none; counter-reset:toc; display:grid; gap:6px; }
+  .toc li{ counter-increment:toc; }
+  .toc a{
+    display:flex; align-items:baseline; gap:10px;
+    text-decoration:none; color:var(--text); font-size:.92rem;
+    padding:4px 0; transition:color .15s ease;
+  }
+  .toc a::before{
+    content:counter(toc) "."; color:var(--orange); font-weight:700;
+    min-width:18px; font-size:.85rem;
+  }
+  .toc a:hover{ color:var(--orange); }
+
+  /* ---------- Document ---------- */
+  main{
+    background:var(--card); border:1px solid var(--border);
+    border-radius:var(--radius); padding:32px 28px; margin-top:16px;
+  }
+  main h2{
+    font-size:1.2rem; color:#fff; margin:32px 0 12px;
+    display:flex; align-items:center; gap:12px; scroll-margin-top:24px;
+  }
+  main h2:first-child{ margin-top:0; }
+  main h2::before{
+    content:""; width:6px; min-height:24px; align-self:stretch;
+    background:var(--orange); flex-shrink:0;
+  }
+  main p{ color:var(--text-dim); font-size:.95rem; }
+  main p + p{ margin-top:10px; }
+
+  .clause{ margin-top:14px; }
+  .clause .num{
+    color:var(--orange); font-weight:700; margin-right:6px;
+    font-variant-numeric:tabular-nums;
+  }
+  .clause p{ color:var(--text); }
+
+  ul.list{ list-style:none; margin:8px 0 0 0; display:grid; gap:6px; }
+  ul.list li{
+    position:relative; padding-left:20px; color:var(--text-dim); font-size:.93rem;
+  }
+  ul.list li::before{
+    content:"—"; position:absolute; left:0; color:var(--orange-dim);
+  }
+
+  .note{
+    margin-top:24px; padding:16px 18px;
+    background:rgba(255,140,26,.08); border:1px solid var(--orange-dim);
+    border-radius:var(--radius); color:var(--text); font-size:.92rem;
+  }
+  .note strong{ color:var(--orange); }
+
+  footer{
+    margin-top:48px; padding-top:24px; border-top:1px solid var(--border);
+    text-align:center; color:var(--text-dim); font-size:.85rem;
+  }
+  footer strong{ color:var(--orange); }
+
+  ::selection{ background:var(--orange); color:#1a1008; }
+
+  @media (max-width:480px){
+    header{ padding:40px 8px 20px; }
+    main{ padding:24px 18px; }
+    .toc{ padding:16px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="logo-badge" aria-hidden="true">M</div>
+    <h1>Лицензионное соглашение <span>EULA</span></h1>
+    <p class="subtitle">Mechta Photo Editor · конечный пользователь</p>
+    <a class="back" href="index.html">← Назад на главную</a>
+  </header>
+
+  <nav class="toc" aria-label="Оглавление">
+    <div class="toc-title">Содержание</div>
+    <ol>
+      <li><a href="#s1">Общие положения</a></li>
+      <li><a href="#s2">Предмет соглашения</a></li>
+      <li><a href="#s3">Ограничения и запреты</a></li>
+      <li><a href="#s4">Права правообладателя</a></li>
+      <li><a href="#s5">Ответственность</a></li>
+      <li><a href="#s6">Срок действия и прекращение</a></li>
+      <li><a href="#s7">Заключительные положения</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <p>Настоящее лицензионное соглашение является юридическим документом между вами и Егором Мельником, регулирующим использование программы «Mechta Photo Editor».</p>
+
+    <h2 id="s1">1. ОБЩИЕ ПОЛОЖЕНИЯ</h2>
+    <div class="clause">
+      <p><span class="num">1.1.</span>Использование Программы означает полное и безоговорочное принятие всех условий данного Соглашения.</p>
+    </div>
+    <div class="clause">
+      <p><span class="num">1.2.</span>Программа предоставляется «как есть» без каких-либо гарантий, явных или подразумеваемых.</p>
+    </div>
+
+    <h2 id="s2">2. ПРЕДМЕТ СОГЛАШЕНИЯ</h2>
+    <div class="clause">
+      <p><span class="num">2.1.</span>Правообладатель предоставляет Пользователю неисключительную, непередаваемую, бесплатную лицензию на использование Программы в личных (некоммерческих) целях.</p>
+    </div>
+    <div class="clause">
+      <p><span class="num">2.2.</span>Пользователь не вправе распространять, продавать, сдавать в аренду или иным образом передавать Программу третьим лицам без письменного разрешения Правообладателя.</p>
+    </div>
+
+    <h2 id="s3">3. ОГРАНИЧЕНИЯ И ЗАПРЕТЫ</h2>
+    <div class="clause">
+      <p><span class="num">3.1.</span>Запрещается:</p>
+      <ul class="list">
+        <li>дизассемблировать, декомпилировать, анализировать, изменять или пытаться восстановить исходный код Программы;</li>
+        <li>удалять, скрывать или изменять любые уведомления об авторских правах;</li>
+        <li>использовать Программу для создания производных продуктов без явного разрешения Правообладателя;</li>
+        <li>использовать Программу в коммерческих целях (в том числе для получения прибыли, в рабочих проектах компаний, в рекламных кампаниях и т.д.).</li>
+      </ul>
+    </div>
+
+    <h2 id="s4">4. ПРАВА ПРАВООБЛАДАТЕЛЯ</h2>
+    <div class="clause">
+      <p><span class="num">4.1.</span>Правообладатель оставляет за собой все права на Программу, не переданные Пользователю явно.</p>
+    </div>
+    <div class="clause">
+      <p><span class="num">4.2.</span>Правообладатель в любое время может прекратить поддержку Программы, изменить её функционал или условия использования без предварительного уведомления.</p>
+    </div>
+
+    <h2 id="s5">5. ОТВЕТСТВЕННОСТЬ</h2>
+    <div class="clause">
+      <p><span class="num">5.1.</span>Программа предоставляется «как есть». Правообладатель не несёт ответственности за любой ущерб (включая, но не ограничиваясь: потеря данных, нарушение функциональности ПК, моральный ущерб), возникший в результате использования или невозможности использования Программы.</p>
+    </div>
+    <div class="clause">
+      <p><span class="num">5.2.</span>Пользователь самостоятельно несёт ответственность за соблюдение законодательства при использовании обработанных с помощью Программы изображений.</p>
+    </div>
+
+    <h2 id="s6">6. СРОК ДЕЙСТВИЯ И ПРЕКРАЩЕНИЕ</h2>
+    <div class="clause">
+      <p><span class="num">6.1.</span>Соглашение действует до момента его расторжения.</p>
+    </div>
+    <div class="clause">
+      <p><span class="num">6.2.</span>Правообладатель вправе немедленно расторгнуть Соглашение без объяснения причин в случае нарушения Пользователем любых условий.</p>
+    </div>
+
+    <h2 id="s7">7. ЗАКЛЮЧИТЕЛЬНЫЕ ПОЛОЖЕНИЯ</h2>
+    <div class="clause">
+      <p><span class="num">7.1.</span>Установка, копирование или первое использование Программы означает ваше согласие с условиями данного Соглашения.</p>
+    </div>
+    <div class="clause">
+      <p><span class="num">7.2.</span>Если вы не согласны с условиями, вы обязаны немедленно удалить Программу со всех своих устройств.</p>
+    </div>
+
+    <div class="note">
+      <strong>Важно:</strong> если вы не согласны с условиями данного Соглашения, вы обязаны немедленно удалить Программу со всех своих устройств.
+    </div>
+  </main>
+
+  <footer>
+    <p>© [2026] <strong>Егор Мельник Анатольевч</strong>. Все права защищены.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
